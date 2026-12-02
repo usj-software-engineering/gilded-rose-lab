@@ -6,7 +6,7 @@ import static com.gildedrose.GildedRoseTest.assertItem;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-@Disabled("Delete this line when you start adding Conjured items")
+// @Disabled("Delete this line when you start adding Conjured items")
 class ConjuredItemTest {
 
     private static final String CONJURED_ITEM = "Conjured Mana Cake";
