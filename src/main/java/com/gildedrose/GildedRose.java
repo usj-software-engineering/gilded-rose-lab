@@ -3,57 +3,128 @@ package com.gildedrose;
 class GildedRose {
     Item[] items;
 
+    public static final String BackStage = "Backstage passes to a TAFKAL80ETC concert";
+    public static final String Sulfuras = "Sulfuras, Hand of Ragnaros";
+    public static final String Brie = "Aged Brie";
+    public static final String Conjured = "Conjured Mana Cake";
+    public static final int MaxQuality = 50;
+    public static final int MinQuality = 0;
+    public static final int MinSellIn = 0;
+
     public GildedRose(Item[] items) {
         this.items = items;
     }
 
+    private boolean QualityGreaterThanMinQuality(Item items){
+        return items.quality > 0;
+    }
+
+    private boolean QualityLessThanMaxQuality(Item items){
+        return items.quality < 50;
+    }
+
+    private boolean QualityLessThanEleven(Item items){
+        return items.quality < 11;
+    }
+
+    private boolean QualityLessThanMinQuality(Item items){
+        return items.quality < 0;
+    }
+
+    private boolean QualityLessThanSix(Item items){
+        return items.quality < 6;
+    }
+
+    private int AddOneQuality(Item items){
+        return items.quality + 1;
+    }
+
+    private int SubtractOneQuality(Item items){
+        return items.quality - 1;
+    }
+
+    private int SubtractOneSellin(Item items){
+        return items.sellIn - 1;
+    }
+
+    private boolean isBrie(Item items){
+        return items.name.equals(Brie);
+    }
+
+
+    private boolean isBackStage(Item items){
+        return items.name.equals(BackStage);
+    }
+
+    private boolean isSulfuras(Item items){
+        return items.name.equals(Sulfuras);
+    }
+
+    private boolean isConjured(Item items){
+        return items.name.equals(Conjured);
+    }
+
     public void updateQuality() {
         for (int i = 0; i < items.length; i++) {
-            if (!items[i].name.equals("Aged Brie")
-                    && !items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                if (items[i].quality > 0) {
-                    if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                        items[i].quality = items[i].quality - 1;
+            Item item = items[i];
+            if (!isBrie(item) && !isBackStage(item)) {
+                if (QualityGreaterThanMinQuality(item)) {
+                    if (!isSulfuras(item)) {
+                        item.quality = SubtractOneQuality(item);
+                        if (isConjured(item)){
+                            item.quality = SubtractOneQuality(item);
+                            if(item.sellIn == MinSellIn){
+                                item.quality = SubtractOneQuality(item);
+                                item.quality = SubtractOneQuality(item);
+                            }
+                            if(item.quality > MinQuality){
+                                item.quality = MinQuality;
+                            }
+                        }
                     }
+                    
                 }
+
+            
             } else {
-                if (items[i].quality < 50) {
-                    items[i].quality = items[i].quality + 1;
+                if (QualityLessThanMaxQuality(item)) {
+                    item.quality = AddOneQuality(item);
 
-                    if (items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        if (items[i].sellIn < 11) {
-                            if (items[i].quality < 50) {
-                                items[i].quality = items[i].quality + 1;
+                    if (isBackStage(item)) {
+                        if (QualityLessThanEleven(item)) {
+                            if (QualityLessThanMaxQuality(item)) {
+                                item.quality = AddOneQuality(item);
                             }
                         }
 
-                        if (items[i].sellIn < 6) {
-                            if (items[i].quality < 50) {
-                                items[i].quality = items[i].quality + 1;
+                        if (QualityLessThanSix(item)) {
+                            if (QualityLessThanMaxQuality(item)) {
+                                item.quality = AddOneQuality(item);
                             }
                         }
                     }
                 }
             }
 
-            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                items[i].sellIn = items[i].sellIn - 1;
+            if (!isSulfuras(item)) {
+
+                item.sellIn = SubtractOneSellin(item);
             }
 
-            if (items[i].sellIn < 0) {
-                if (!items[i].name.equals("Aged Brie")) {
-                    if (!items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        if (items[i].quality > 0) {
-                            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                                items[i].quality = items[i].quality - 1;
+            if (QualityLessThanMinQuality(item)) {
+                if (!isBrie(item)) {
+                    if (!isBackStage(item)) {
+                        if (QualityGreaterThanMinQuality(item)) {
+                            if (!isSulfuras(item)) {
+                                item.quality = SubtractOneQuality(item);
                             }
                         }
                     } else {
-                        items[i].quality = items[i].quality - items[i].quality;
+                        item.quality = item.quality - item.quality;
                     }
                 } else {
-                    if (items[i].quality < 50) {
-                        items[i].quality = items[i].quality + 1;
+                    if (QualityLessThanMaxQuality(item)) {
+                        item.quality = AddOneQuality(item);
                     }
                 }
             }
